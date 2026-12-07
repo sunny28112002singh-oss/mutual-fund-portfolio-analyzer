@@ -1,0 +1,26 @@
+{
+  "name": "mutual-fund-portfolio-overlap-analyzer",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "refresh": "node scripts/refresh.js",
+    "import": "node scripts/refresh.js --import",
+    "test:browser": "node tests/browser.mjs",
+    "catalogue": "node scripts/catalogue.js",
+    "provider:index": "node scripts/provider-index.js",
+    "audit:equity": "node scripts/equity-audit.js"
+  },
+  "type": "module",
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "playwright-core": "^1.65.2",
+    "vite": "^8.4.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

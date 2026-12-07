@@ -1,0 +1,106 @@
+import { additionalEquitySchemes } from './additional-equity.js'
+
+const hdfc = 'https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio'
+const nippon = 'https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures'
+const ppfas = 'https://amc.ppfas.com/downloads/portfolio-disclosure/'
+
+export const sources = {
+  one360: { page: 'https://www.360.one/assetmanagement/mutual-fund/', hosts: ['s3.ap-south-1.amazonaws.com'], pathPrefix: '/x-web-s3.360.one/', amc: '360 ONE Mutual Fund', index: '360-one' },
+  lic: { page: 'https://www.licmf.com/downloads/monthly-portfolio', hosts: ['www.licmf.com'], amc: 'LIC Mutual Fund' },
+  axis: { page: 'https://www.axismf.com/', hosts: ['www.axismf.com', 'axismf.com'], amc: 'Axis Mutual Fund', index: 'axis' },
+  mirae: { page: 'https://www.miraeassetmf.co.in/', hosts: ['www.miraeassetmf.co.in', 'miraeassetmf.co.in'], amc: 'Mirae Asset Mutual Fund', index: 'mirae-asset' },
+  sbi: { page: 'https://www.sbimf.com/portfolios', hosts: ['www.sbimf.com'], amc: 'SBI Mutual Fund' },
+  hdfc: { page: hdfc, hosts: ['www.hdfcfund.com', 'files.hdfcfund.com'], amc: 'HDFC Mutual Fund' },
+  nippon: { page: nippon, hosts: ['mf.nipponindiaim.com'], amc: 'Nippon India Mutual Fund' },
+  ppfas: { page: ppfas, hosts: ['amc.ppfas.com'], amc: 'PPFAS Mutual Fund' },
+}
+
+const licSchemes = [
+  ["LEARBF", "Arbitrage Fund", "Arbitrage"],
+  ["LEBADF", "Balanced Advantage Fund", "Balanced Advantage"],
+  ["LEBALF", "Aggressive Hybrid Fund", "Aggressive Hybrid"],
+  ["LEBFSF", "Banking and Financial Services Fund", "Sectoral / Thematic"],
+  ["LECHID", "Children’s Fund", "Children’s Fund"],
+  ["LECOSF", "Consumption Fund", "Sectoral / Thematic"],
+  ["LEDDYF", "Dividend Yield Fund", "Dividend Yield"],
+  ["LEDHCF", "Healthcare Fund", "Sectoral / Thematic"],
+  ["LEEMCF", "Mid Cap Fund", "Mid Cap"],
+  ["LEEQSF", "Equity Savings Fund", "Equity Savings"],
+  ["LEEQTF", "Flexi Cap Fund", "Flexi Cap"],
+  ["LEESCF", "Small Cap Fund", "Small Cap"],
+  ["LEFE30", "Focused Fund", "Focused"],
+  ["LEGROW", "Large Cap Fund", "Large Cap"],
+  ["LEINFA", "Infrastructure Fund", "Sectoral / Thematic"],
+  ["LEINNF", "Nifty 50 Index Fund", "Equity Index"],
+  ["LEINSX", "BSE Sensex Index Fund", "Equity Index"],
+  ["LELTVF", "Value Fund", "Value"],
+  ["LEMAAF", "Multi Asset Allocation Fund", "Multi Asset Allocation"],
+  ["LEMETF", "Nifty Midcap 100 ETF", "Equity ETF"],
+  ["LEMFGF", "Manufacturing Fund", "Sectoral / Thematic"],
+  ["LEMIDF", "Large & Mid Cap Fund", "Large & Mid Cap"],
+  ["LEMUCF", "Multi Cap Fund", "Multi Cap"],
+  ["LENI50", "Nifty Next 50 Index Fund", "Equity Index"],
+  ["LET100", "Nifty 100 ETF", "Equity ETF"],
+  ["LETAXP", "ELSS Tax Saver Fund", "ELSS"],
+  ["LETECF", "Technology Fund", "Sectoral / Thematic"],
+  ["LETF50", "Nifty 50 ETF", "Equity ETF"],
+  ["LETFSX", "BSE Sensex ETF", "Equity ETF"],
+  ["LEULIS", "Unit Linked Insurance Scheme", "ELSS"],
+].map(([sheet, label, category]) => [
+  'lic-' + sheet.toLowerCase(), 'LIC MF ' + label, category, 'lic', sheet,
+  sheet === 'LEULIS' ? ['LIC MF Unit Linked Insurance Scheme (ULIS)'] : [],
+])
+
+export const schemes = [
+  ['hdfc-flexi', 'HDFC Flexi Cap Fund', 'Flexi Cap', 'hdfc', null, ['HDFC Equity Fund']],
+  ['hdfc-large', 'HDFC Large Cap Fund', 'Large Cap', 'hdfc', null, ['HDFC Top 100 Fund']],
+  ['hdfc-mid', 'HDFC Mid Cap Fund', 'Mid Cap', 'hdfc', null, ['HDFC Mid-Cap Opportunities Fund']],
+  ['hdfc-small', 'HDFC Small Cap Fund', 'Small Cap', 'hdfc'],
+  ['hdfc-focused', 'HDFC Focused Fund', 'Focused', 'hdfc'],
+  ['ppfas-flexi', 'Parag Parikh Flexi Cap Fund', 'Flexi Cap', 'ppfas', 'PPFCF', ['PPFAS Flexi Cap Fund']],
+  ['nippon-flexi', 'Nippon India Flexi Cap Fund', 'Flexi Cap', 'nippon', 'LC'],
+  ['nippon-large', 'Nippon India Large Cap Fund', 'Large Cap', 'nippon', 'EA'],
+  ['nippon-mid', 'Nippon India Growth Mid Cap Fund', 'Mid Cap', 'nippon', 'GF', ['Nippon India Growth Fund']],
+  ['nippon-small', 'Nippon India Small Cap Fund', 'Small Cap', 'nippon', 'SC'],
+  ['sbi-flexi', 'SBI Flexicap Fund', 'Flexi Cap', 'sbi', 'SFLEXI', ['SBI Flexi Cap Fund']],
+  ['sbi-large', 'SBI Large Cap Fund', 'Large Cap', 'sbi', 'SBLUECHIP', ['SBI Bluechip Fund']],
+  ['sbi-mid', 'SBI Midcap Fund', 'Mid Cap', 'sbi', 'SMIDCAP', ['SBI Mid Cap Fund', 'SBI Magnum Midcap Fund']],
+  ['sbi-small', 'SBI Smallcap Fund', 'Small Cap', 'sbi', 'SSCF', ['SBI Small Cap Fund']],
+  ['sbi-elss', 'SBI ELSS Tax Saver Fund', 'ELSS', 'sbi', 'SLTEF'],
+  ['nippon-multi', 'Nippon India Multi Cap Fund', 'Multi Cap', 'nippon', 'EO'],
+  ['nippon-vision', 'Nippon India Vision Large & Mid Cap Fund', 'Large & Mid Cap', 'nippon', 'GS'],
+  ['nippon-focused', 'Nippon India Focused Fund', 'Focused', 'nippon', 'LE'],
+  ['nippon-value', 'Nippon India Value Fund', 'Value', 'nippon', 'SE'],
+  ['hdfc-multi', 'HDFC Multi Cap Fund', 'Multi Cap', 'hdfc'],
+  ['hdfc-value', 'HDFC Value Fund', 'Value', 'hdfc'],
+  ['hdfc-dividend', 'HDFC Dividend Yield Fund', 'Dividend Yield', 'hdfc'],
+  ['axis-large', 'Axis Large Cap Fund', 'Large Cap', 'axis', 'AXISEQF', ['Axis Bluechip Fund']],
+  ['axis-mid', 'Axis Midcap Fund', 'Mid Cap', 'axis', 'AXISMCF', ['Axis Mid Cap Fund']],
+  ['axis-small', 'Axis Small Cap Fund', 'Small Cap', 'axis', 'AXISSCF'],
+  ['axis-flexi', 'Axis Flexi Cap Fund', 'Flexi Cap', 'axis', 'AXISMLF'],
+  ['axis-multi', 'Axis Multicap Fund', 'Multi Cap', 'axis', 'AXISMLC'],
+  ['axis-large-mid', 'Axis Large & Mid Cap Fund', 'Large & Mid Cap', 'axis', 'AXISGOF'],
+  ['axis-focused', 'Axis Focused Fund', 'Focused', 'axis', 'AXISF25'],
+  ['axis-elss', 'Axis ELSS Tax Saver Fund', 'ELSS', 'axis', 'AXISTSF'],
+  ['axis-value', 'Axis Value Fund', 'Value', 'axis', 'AXISVAL'],
+  ['axis-cycles', 'Axis Business Cycles Fund', 'Sectoral / Thematic', 'axis', 'AXISBCF'],
+  ['mirae-flexi', 'Mirae Asset Flexi Cap Fund', 'Flexi Cap', 'mirae', 'MAFCF'],
+  ['mirae-large-mid', 'Mirae Asset Large & Midcap Fund', 'Large & Mid Cap', 'mirae', 'MAEBF'],
+  ['nippon-dividend-etf', 'Nippon India ETF Nifty Dividend Opportunities 50', 'Equity ETF', 'nippon', 'RD'],
+  ['360-focused', '360 ONE Focused Fund', 'Focused', 'one360', 'Focussed Equity'],
+  ['360-elss', '360 ONE ELSS Tax Saver Nifty 50 Index Fund', 'ELSS', 'one360', 'ELSS'],
+  ['360-msci', '360 ONE MSCI India ETF', 'Equity ETF', 'one360', 'MSCI ETF'],
+  ['ppfas-large', 'Parag Parikh Large Cap Fund', 'Large Cap', 'ppfas', 'PPLCF'],
+  ...licSchemes,
+  ...additionalEquitySchemes,
+].map(([id, name, category, source, sheet, aliases = []]) => ({
+  id, name, category, source, sheet, amc: sources[source].amc,
+  aliases: category === 'Equity ETF' ? [name, ...aliases] : sheet === 'LEULIS' ?
+    [name, ...aliases].flatMap(alias => [alias, alias + ' Direct Plan IDCW', alias + ' Regular Plan IDCW']) : [name, ...aliases].flatMap(alias => [
+    alias, ...['Direct', 'Regular'].flatMap(plan => [
+      alias + ' ' + plan, ...['Growth', 'IDCW'].flatMap(option => [
+        alias + ' ' + plan + ' ' + option, alias + ' ' + plan + ' Plan ' + option,
+      ]),
+    ]), alias + ' Growth', alias + ' IDCW',
+  ]),
+}))

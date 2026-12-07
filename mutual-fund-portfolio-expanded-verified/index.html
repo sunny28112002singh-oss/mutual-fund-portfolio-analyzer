@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare stocks and sectors across Indian mutual funds using verified monthly portfolio disclosures.">
+  <meta name="theme-color" content="#f5f8f7">
+  <title>Mutual Fund Portfolio Overlap Analyzer</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#analyzer">Skip to fund selection</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Mutual Fund Portfolio Overlap Analyzer home">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i></span>
+        <span>FundOverlap</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-current" href="#analyzer">Analyzer</a>
+        <a href="#catalogue">Fund directory</a>
+        <a href="#methodology">Methodology</a>
+      </nav>
+      <a class="nav-source" href="#sources"><span class="status-dot" aria-hidden="true"></span> Data sources</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow"><span class="market-icon" aria-hidden="true"><span>→</span></span> INDIAN MUTUAL FUND RESEARCH</div>
+          <h1>How much do your<br class="desktop-break"> mutual funds <em>overlap?</em></h1>
+          <p>Compare the underlying stocks and sectors of 2–10 Indian mutual funds.</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+          <div class="sheet sheet-back"></div><div class="sheet sheet-front"><div class="art-grid">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div></div><b class="art-dot dot-one"></b><b class="art-dot dot-two"></b><span class="art-plus">+</span>
+        </div>
+      </div>
+    </section>
+    <div class="wrap content">
+      <section class="setup" id="analyzer" aria-labelledby="choose-title">
+        <div class="panel selector">
+          <div class="selector-title">
+            <div><h2 id="choose-title">Choose your funds</h2><p>Select up to 10 schemes to compare their disclosed holdings. <a href="#catalogue">Browse all AMCs</a> or <a href="#portfolio">review your portfolio</a>.</p></div>
+            <span class="counter" id="counter" aria-live="polite">0 / 10 selected</span>
+          </div>
+          <div class="search-control">
+            <span class="search-icon" aria-hidden="true"></span>
+            <label class="sr-only" for="fund-search">Search by fund name or AMC</label>
+            <input id="fund-search" type="search" placeholder="Search by fund name or AMC…" autocomplete="off" aria-controls="fund-list" aria-expanded="false" role="combobox" aria-autocomplete="list" disabled>
+            <button id="browse" class="browse" type="button" aria-label="Browse funds" disabled>⌄</button>
+            <div id="fund-list" role="listbox" aria-label="Matching funds" hidden></div>
+          </div>
+          <div id="quick-picks" class="quick-picks" hidden></div>
+          <div id="selected" class="selected" aria-label="Selected funds" hidden></div>
+          <div class="actions">
+            <button class="primary" id="analyze" type="button" disabled>Analyze Overlap <span aria-hidden="true">→</span></button>
+            <button class="secondary" id="example" type="button">Try an example <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="selector-status" id="selector-status" role="status">Loading verified holdings…</p>
+        </div>
+        <aside class="panel guide" aria-labelledby="guide-title">
+          <h2 id="guide-title">What you’ll see</h2>
+          <div class="guide-item"><span class="guide-icon" aria-hidden="true">▦</span><div><h3>Pairwise overlap</h3><p>See how much each pair of funds has in common.</p></div></div>
+          <div class="guide-item"><span class="guide-icon" aria-hidden="true">≡</span><div><h3>Shared stocks</h3><p>Find the companies that contribute most to overlap.</p></div></div>
+          <div class="guide-item"><span class="guide-icon" aria-hidden="true">▥</span><div><h3>Sector exposure</h3><p>Compare how funds allocate to the same industries.</p></div></div>
+        </aside>
+      </section>
+      <div id="results" hidden></div>
+      <section class="source-strip" aria-label="Data coverage">
+        <div class="source-fact"><span class="status-dot" aria-hidden="true"></span><span id="source-fact">Official monthly disclosures</span></div>
+        <a href="#sources">View holdings dates and sources <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="panel disclosures" id="sources">
+        <h2>Holdings dates and sources</h2>
+        <p>Portfolio dates refer to month end. The source-check column shows the last published check for each scheme.</p>
+        <div id="disclosures"></div>
+      </section>
+      <section class="panel disclosures" id="portfolio" aria-labelledby="portfolio-title">
+        <h2 id="portfolio-title" tabindex="-1">Review your portfolio</h2>
+        <p>Enter each fund’s current value in rupees to see how much of your portfolio is exposed to individual stocks and sectors. Amounts stay in this tab. Fund-of-funds look-through is outside this direct-stock analysis.</p>
+        <p id="portfolio-empty"><a href="#catalogue">Add funds from the AMFI directory →</a></p>
+        <div id="portfolio-inputs" class="table-scroll" tabindex="0" role="region" aria-label="Portfolio fund amounts" hidden>
+          <table><thead><tr><th scope="col">Scheme</th><th scope="col">Holdings date</th><th scope="col">Current value (₹)</th><th scope="col">Remove</th></tr></thead>
+          <tbody id="portfolio-positions"></tbody></table>
+        </div>
+        <div id="portfolio-outcome"></div>
+      </section>
+      <section class="panel disclosures" id="catalogue" aria-labelledby="catalogue-title">
+        <h2 id="catalogue-title">AMFI fund directory</h2>
+        <p>Browse the schemes in AMFI’s current feed. Compare schemes with validated stock holdings, or add any listed scheme to your portfolio. For matched schemes, the app fetches secondary holdings when selected.</p>
+        <div class="catalogue-controls">
+          <label>Fund or AMFI code<input id="catalogue-search" type="search" placeholder="Search funds or scheme codes" disabled></label>
+          <label>Fund house<select id="catalogue-amc" disabled><option value="">All AMCs</option></select></label>
+          <label>Exposure category<select id="catalogue-scope" disabled><option value="">All categories</option><option value="possible">May hold stocks directly</option><option value="pooled">Funds of funds</option><option value="other">Other categories</option></select></label>
+          <label>Holdings status<select id="catalogue-status" disabled><option value="">All schemes</option><option value="verified">Verified holdings</option><option value="secondary">Secondary holdings on demand</option><option value="unavailable">Holdings unavailable</option></select></label>
+        </div>
+        <p id="catalogue-count" role="status">Loading the AMFI directory…</p>
+        <p id="catalogue-notice" role="status"></p>
+        <div id="catalogue-results"></div>
+        <div class="catalogue-pages" id="catalogue-pages" hidden>
+          <button id="catalogue-prev" class="secondary" type="button">Previous</button>
+          <span id="catalogue-page"></span>
+          <button id="catalogue-next" class="secondary" type="button">Next</button>
+        </div>
+        <p class="catalogue-source"><a href="https://portal.amfiindia.com/spages/NAVAll.txt" target="_blank" rel="noopener noreferrer">Official AMFI scheme feed →</a></p>
+      </section>
+      <details class="panel methodology" id="methodology">
+        <summary>How it’s calculated</summary>
+        <div>
+          <p>We match direct long equity positions by ISIN, including foreign stocks and physical shares in arbitrage books. For each shared stock, we take the smaller of the two fund weights and add those contributions. A stock at 8% in one fund and 5% in the other contributes 5 percentage points.</p>
+          <p>Stock and sector weights use total scheme net assets. For a positive position whose disclosed weight rounds to zero, we use its disclosed market value divided by scheme net assets. Cash, debt, derivatives, REITs, InvITs and fund units are excluded. Sector labels are grouped across fund houses, with unmatched labels shown as Unclassified.</p>
+          <p>Several funds can hold the same company. That can concentrate exposure in a few stocks even when you hold multiple funds. Funds can also share sector exposure while holding different stocks.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><strong>FundOverlap</strong><span>Mutual Fund Portfolio Overlap Analyzer</span></div></footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
